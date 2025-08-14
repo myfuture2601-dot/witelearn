@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажёр по информатике — 9 класс</title>
+  <meta name="description" content="Офлайн-тренажёр для подготовки к олимпиаде по информатике (9 класс): системы счисления, логика, математика, алгоритмы." />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="images/logo.svg" alt="Логотип тренажёра" class="logo" />
+        <span class="brand-title">Тренажёр по информатике</span>
+      </div>
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="menu">≡</button>
+        <ul id="menu" class="menu">
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#trainer">Тренировка</a></li>
+          <li><a href="#exam">Экзамен</a></li>
+          <li><a href="#help">Справка</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Подготовься к олимпиаде уверенно</h1>
+          <p>Системы счисления, булева логика, математика для информатики, алгоритмы и логические задачи — всё офлайн, без интернета.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#trainer">Начать тренировку</a>
+            <a class="btn" href="#exam">Пройти мини-экзамен</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><span id="total-q">—</span><small>задач в базе</small></div>
+            <div class="stat"><span id="best-score">—%</span><small>лучший результат</small></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="images/hero.svg" alt="Иллюстрация: информатика" />
+        </div>
+      </div>
+    </section>
+
+    <section id="trainer" class="trainer">
+      <div class="container">
+        <h2>Режим тренировки</h2>
+        <div class="controls">
+          <label>
+            Тема
+            <select id="topic-select">
+              <option value="all">Все темы</option>
+              <option value="systems">Системы счисления</option>
+              <option value="logic">Булева логика</option>
+              <option value="math">Математика</option>
+              <option value="algorithms">Алгоритмы</option>
+              <option value="word">Логические задачи</option>
+              <option value="excel">Excel / ИТ-общие</option>
+              <option value="python">Python</option>
+            </select>
+          </label>
+          <label>
+            Режим
+            <select id="order-select">
+              <option value="random">Случайно</option>
+              <option value="sequential">По порядку</option>
+            </select>
+          </label>
+          <button id="new-question" class="btn primary">Новая задача</button>
+          <button id="reset-progress" class="btn">Сброс прогресса</button>
+        </div>
+        
+        <div class="topic-progress">
+          <h3>Прогресс по темам</h3>
+          <div class="progress-grid">
+            <div class="progress-item" data-topic="systems">
+              <span class="topic-name">Системы счисления</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="systems"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+            <div class="progress-item" data-topic="logic">
+              <span class="topic-name">Булева логика</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="logic"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+            <div class="progress-item" data-topic="math">
+              <span class="topic-name">Математика</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="math"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+            <div class="progress-item" data-topic="algorithms">
+              <span class="topic-name">Алгоритмы</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="algorithms"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+            <div class="progress-item" data-topic="word">
+              <span class="topic-name">Логические задачи</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="word"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+            <div class="progress-item" data-topic="excel">
+              <span class="topic-name">Excel / ИТ</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="excel"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+            <div class="progress-item" data-topic="python">
+              <span class="topic-name">Python</span>
+              <div class="progress-bar">
+                <div class="progress-fill" data-topic="python"></div>
+              </div>
+              <span class="progress-text">0/0</span>
+            </div>
+          </div>
+        </div>
+
+        <article id="card" class="card hidden" aria-live="polite">
+          <div class="q-meta">
+            <span class="badge" id="q-topic">Тема</span>
+            <span class="badge tone" id="q-type">Тип</span>
+          </div>
+          <h3 id="q-text">Текст задачи</h3>
+          <div id="q-choices" class="choices"></div>
+          <div id="q-input-wrap" class="input-wrap hidden">
+            <label for="q-input" id="q-input-label">Ответ:</label>
+            <input id="q-input" type="text" inputmode="numeric" placeholder="Введи ответ" autocomplete="off" />
+          </div>
+          <div class="actions">
+            <button id="check" class="btn primary">Проверить</button>
+            <button id="show-solution" class="btn">Показать решение</button>
+            <button id="next" class="btn">Следующая</button>
+          </div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <details class="solution">
+            <summary>Пояснение</summary>
+            <div id="solution-text"></div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="exam" class="exam">
+      <div class="container">
+        <h2>Режим экзамена</h2>
+        <p>10 случайных задач. Время: <strong>15 минут</strong>. Без подсказок до завершения.</p>
+        <div class="exam-controls">
+          <label>
+            Тема
+            <select id="exam-topic">
+              <option value="all">Все темы</option>
+              <option value="systems">Системы счисления</option>
+              <option value="logic">Булева логика</option>
+              <option value="math">Математика</option>
+              <option value="algorithms">Алгоритмы</option>
+              <option value="word">Логические задачи</option>
+              <option value="excel">Excel / ИТ-общие</option>
+              <option value="python">Python</option>
+            </select>
+          </label>
+          <button id="start-exam" class="btn primary">Начать экзамен</button>
+        </div>
+
+        <div id="exam-panel" class="exam-panel hidden">
+          <div class="exam-bar">
+            <div>Вопрос <span id="exam-idx">1</span>/10</div>
+            <div>Таймер: <span id="exam-timer">15:00</span></div>
+          </div>
+          <article id="exam-card" class="card">
+            <div class="q-meta">
+              <span class="badge" id="ex-topic">Тема</span>
+              <span class="badge tone" id="ex-type">Тип</span>
+            </div>
+            <h3 id="ex-text">Текст задачи</h3>
+            <div id="ex-choices" class="choices"></div>
+            <div id="ex-input-wrap" class="input-wrap hidden">
+              <label for="ex-input" id="ex-input-label">Ответ:</label>
+              <input id="ex-input" type="text" inputmode="numeric" placeholder="Введи ответ" autocomplete="off" />
+            </div>
+            <div class="actions">
+              <button id="ex-check" class="btn primary">Ответить</button>
+              <button id="ex-next" class="btn">Дальше</button>
+            </div>
+            <div id="ex-feedback" class="feedback"></div>
+          </article>
+        </div>
+
+        <div id="exam-result" class="exam-result hidden">
+          <h3>Результат</h3>
+          <p>Правильно: <strong id="exam-correct">0</strong> из 10 (<strong id="exam-percent">0%</strong>)</p>
+          <p id="best-note" class="best-note hidden">🔥 Новый лучший результат!</p>
+          <button id="exam-again" class="btn">Пройти ещё раз</button>
+          <details>
+            <summary>Разбор задач</summary>
+            <div id="exam-review"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="help" class="help">
+      <div class="container">
+        <h2>Справка</h2>
+        <div class="grid">
+          <article class="info">
+            <h3>Степени двойки (до 2¹⁰)</h3>
+            <p>1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024</p>
+          </article>
+          <article class="info">
+            <h3>Логические операции</h3>
+            <p><strong>AND (И)</strong>, <strong>OR (ИЛИ)</strong>, <strong>NOT (НЕ)</strong>, <strong>XOR (исключающее ИЛИ)</strong></p>
+          </article>
+          <article class="info">
+            <h3>Полезные формулы</h3>
+            <ul>
+              <li>Количество строк в таблице истинности: 2ⁿ</li>
+              <li>ГБ из Мбит/с: (скорость×секунды)/8/1024</li>
+              <li>Количество PIN-кодов (повторы разрешены): 10⁴</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Olymp Trainer</span>
+      <nav class="socials" aria-label="Социальные сети">
+        <a href="#" aria-label="Telegram">TG</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="Instagram">IG</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/tasks.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
